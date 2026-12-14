@@ -1,0 +1,36 @@
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: #FAF8F5;
+    color: #2D2622;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+    background: #D5CEC4;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #B9D4DF;
+}
+.nav-link-active {
+    position: relative;
+    font-weight: 600;
+}
+.nav-link-active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: #2D2622;
+    border-radius: 2px;
+}

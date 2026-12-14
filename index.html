@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Helena Martins | Psicologia Clínica & Acolhimento</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="js/tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="antialiased selection:bg-serene selection:text-espresso flex flex-col min-h-screen">
+
+    <!-- Barra Superior de Aviso Discreta -->
+    <div id="top-banner" class="bg-serene text-espresso text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide transition-all duration-300 relative">
+        <span>Atendimentos online para todo o Brasil e presencial em São Paulo • Agenda aberta</span>
+        <button onclick="document.getElementById('top-banner').style.display='none'" aria-label="Fechar aviso" class="absolute right-4 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100 p-1">
+            ✕
+        </button>
+    </div>
+
+    <!-- Header Minimalista -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logotipo Tipográfico -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-full border border-espresso/40 flex items-center justify-center bg-white/70 group-hover:bg-serene/40 transition-colors">
+                    <svg class="w-5 h-5 text-espresso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" />
+                        <path d="M7 15C8.5 12 10.5 10.5 12 10.5C13.5 10.5 15.5 12 17 15" stroke-linecap="round"/>
+                        <circle cx="12" cy="7.5" r="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl sm:text-[1.65rem] tracking-tight block leading-none text-espresso">Dra. Helena Martins</span>
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-espressoLight block mt-1">Psicologia Clínica</span>
+                </div>
+            </button>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm text-espresso/85">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-btn hover:text-espresso transition-colors py-1 nav-link-active">Início</button>
+                <button onclick="navigateTo('sobre')" data-nav="sobre" class="nav-btn hover:text-espresso transition-colors py-1">Sobre Mim</button>
+                <button onclick="navigateTo('especialidades')" data-nav="especialidades" class="nav-btn hover:text-espresso transition-colors py-1">Especialidades</button>
+                <button onclick="navigateTo('como-funciona')" data-nav="como-funciona" class="nav-btn hover:text-espresso transition-colors py-1">Como Funciona</button>
+                <button onclick="navigateTo('blog')" data-nav="blog" class="nav-btn hover:text-espresso transition-colors py-1">Blog</button>
+            </nav>
+
+            <!-- Botão Agendar Sessão + Menu Mobile -->
+            <div class="flex items-center gap-3">
+                <button onclick="openBookingModal()" class="bg-serene hover:bg-sereneDark text-espresso font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full border border-espresso/20 shadow-sm hover:shadow transition-all active:scale-95">
+                    Agendar Sessão
+                </button>
+                
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-full border border-espresso/15 bg-white/60 text-espresso">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-espresso/10 px-6 py-5 space-y-3 animate-fade-in">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-espresso border-b border-espresso/5">Início</button>
+            <button onclick="navigateTo('sobre'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-espresso border-b border-espresso/5">Sobre Mim</button>
+            <button onclick="navigateTo('especialidades'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-espresso border-b border-espresso/5">Especialidades</button>
+            <button onclick="navigateTo('como-funciona'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-espresso border-b border-espresso/5">Como Funciona</button>
+            <button onclick="navigateTo('blog'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-espresso">Blog & Reflexões</button>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL (SPA VIEWS) -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 1: INÍCIO (HOME)                                   -->
+        <!-- ========================================================= -->
+        <div id="view-home" class="page-view animate-fade-in">
+            
+            <!-- HERO ASSIMÉTRICO -->
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 md:pt-16 md:pb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    
+                    <!-- Coluna Esquerda: Título Editorial + Subtítulo + CTA + Assinatura -->
+                    <div class="lg:col-span-6 space-y-6 text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight/80 border border-espresso/10 text-xs font-medium text-espresso">
+                            <span class="w-2 h-2 rounded-full bg-espresso/70"></span>
+                            Psicoterapia Individual • Adultos e Jovens Adultos
+                        </div>
+
+                        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4rem] font-normal leading-[1.05] tracking-tight text-espresso">
+                            Você não precisa atravessar isso sozinha.
+                        </h1>
+
+                        <p class="text-espressoLight text-base sm:text-lg leading-relaxed max-w-lg font-light">
+                            Um espaço ético, acolhedor e livre de julgamentos para cuidar da ansiedade, reorganizar emoções e construir relações mais saudáveis com você mesma.
+                        </p>
+
+                        <div class="pt-2 flex flex-wrap items-center gap-4">
+                            <button onclick="openBookingModal()" class="bg-serene hover:bg-sereneDark text-espresso font-medium text-sm px-7 py-3.5 rounded-full border border-espresso/20 shadow-sm hover:shadow transition-all">
+                                Agendar primeira conversa
+                            </button>
+                            <button onclick="navigateTo('sobre')" class="text-sm font-medium text-espresso hover:text-espressoLight underline underline-offset-4 px-3 py-2 transition-colors">
+                                Conhecer minha abordagem
+                            </button>
+                        </div>
+
+                        <!-- Assinatura Caligráfica Decorativa -->
+                        <div class="pt-4 lg:pl-20">
+                            <p class="font-script text-3xl sm:text-4xl text-espresso/80 -rotate-3 select-none">
+                                Escuta que transforma & acolhe
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Foto Principal da Dra. Helena Martins + Selo Circular Giratório -->
+                    <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+                        <!-- Selo Circular Giratório -->
+                        <div class="hidden sm:flex items-center justify-center w-28 h-28 rounded-full bg-cream/95 border border-espresso/15 shadow-sm absolute -left-2 lg:left-4 top-1/3 z-20">
+                            <svg class="w-24 h-24 animate-spin-slow text-espresso" viewBox="0 0 100 100">
+                                <defs>
+                                    <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                                </defs>
+                                <text font-size="8.6" font-weight="500" letter-spacing="2.3" fill="currentColor">
+                                    <textPath href="#circlePath" startOffset="0%">
+                                        ESPAÇO SEGURO • ESCUTA ATIVA •
+                                    </textPath>
+                                </text>
+                            </svg>
+                            <span class="absolute text-espresso text-xs">✦</span>
+                        </div>
+
+                        <!-- Container da Imagem Principal da Home -->
+                        <div class="relative w-full max-w-md sm:max-w-lg rounded-3xl overflow-hidden shadow-md border border-espresso/10 bg-sand aspect-[4/4.3] group">
+                            <img 
+                                id="hero-doctor-img"
+                                src="assets/helena_home.jpg" 
+                                alt="Dra. Helena Martins - Psicóloga Clínica"
+                                onerror="if(!this.dataset.triedPrimaryFallback){this.dataset.triedPrimaryFallback='1';this.src='https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?auto=format&fit=crop&w=900&q=85';}else{this.onerror=null;this.src='https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=900&q=85';}"
+                                class="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-700"
+                            />
+                            <!-- Botão discreto para carregar foto local apenas da Home -->
+                            <!-- <button type="button" onclick="triggerDoctorPhotoUpload('hero')" title="Carregar foto da Home" class="absolute top-3.5 right-3.5 bg-cream/90 hover:bg-white text-espresso text-[11px] font-medium px-3 py-1.5 rounded-full border border-espresso/15 shadow-sm backdrop-blur-sm flex items-center gap-1.5 opacity-95 hover:opacity-100 transition-all z-20">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                    <circle cx="12" cy="13" r="3" />
+                                </svg>
+                                <span>Carregar foto da Home</span>
+                            </button> -->
+                            <!-- Legenda discreta flutuante -->
+                            <div class="absolute bottom-4 left-4 right-4 bg-cream/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-espresso/10 flex items-center justify-between text-xs">
+                                <span class="font-medium text-espresso">Dra. Helena Martins</span>
+                                <span class="text-espressoLight">CRP 06/148920 • São Paulo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TÍTULO INTERMEDIÁRIO EDITORIAL -->
+            <section class="max-w-3xl mx-auto px-4 sm:px-6 text-center py-8 md:py-12">
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-[3.35rem] font-normal text-espresso leading-tight">
+                    Psicoterapia contemporânea para uma vida com mais presença
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-espressoLight max-w-xl mx-auto leading-relaxed">
+                    Atendimento clínico fundamentado na ciência psicológica e na sensibilidade humana, respeitando sua história, identidade e ritmo.
+                </p>
+            </section>
+
+            <!-- BLOCO EDITORIAL DE ACOLHIMENTO (Fundo Azul Claro #B9D4DF) -->
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+                    
+                    <!-- Imagem Complementar de Caderno Terapêutico -->
+                    <div class="lg:col-span-5 z-10 lg:-mr-12">
+                        <div class="rounded-3xl overflow-hidden shadow-lg border border-espresso/10 aspect-[4/3] bg-sand">
+                            <img 
+                                src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80" 
+                                alt="Caderno terapêutico e leitura reflexiva"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/DCEAD9/2D2622?text=Autocuidado+%26+Reflex%C3%A3o';"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Card Azul Calmante -->
+                    <div class="lg:col-span-7 bg-serene rounded-3xl p-8 sm:p-12 lg:pl-20 shadow-sm border border-espresso/10">
+                        <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-espresso/75 block mb-3">
+                            Atendimento Online & Presencial
+                        </span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-normal text-espresso leading-snug mb-5">
+                            Terapia online e presencial para ajudar você a se sentir mais conectada e fortalecida.
+                        </h3>
+                        <div class="space-y-4 text-sm sm:text-base text-espresso/90 leading-relaxed font-light">
+                            <p>
+                                Muitas vezes, por fora tudo parece sob controle — trabalho, compromissos, responsabilidades — mas, por dentro, existe uma sensação constante de exaustão, autocrítica ou desconexão.
+                            </p>
+                            <p>
+                                Por meio da <strong>Terapia Cognitivo-Comportamental (TCC)</strong> integrada a uma escuta humanizada e racialmente letrada, trabalhamos juntas para compreender padrões emocionais, desenvolver ferramentas práticas e construir caminhos mais leves.
+                            </p>
+                        </div>
+                        <div class="mt-8">
+                            <button onclick="navigateTo('sobre')" class="bg-cream hover:bg-white text-espresso text-xs sm:text-sm font-medium px-6 py-3 rounded-full border border-espresso/20 transition-all shadow-sm">
+                                Conhecer minha trajetória
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO DE ESPECIALIDADES EM LISTA EDITORIAL EXPANSÍVEL -->
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-espresso leading-tight">
+                        Desenvolva seus recursos internos e floresça, respeitando sua história.
+                    </h2>
+                </div>
+
+                <!-- Lista Editorial Expansível -->
+                <div class="border-t border-espresso/20 divide-y divide-espresso/20" id="home-specialties-list">
+                    
+                    <!-- Item 1 -->
+                    <div class="py-6 sm:py-7 px-3 rounded-xl transition-colors hover:bg-sand/50">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="md:w-1/3">
+                                <h3 class="font-serif text-2xl sm:text-3xl text-espresso">Ansiedade & Sobrecarga</h3>
+                            </div>
+                            <div class="md:w-5/12">
+                                <p class="text-sm text-espressoLight leading-relaxed">
+                                    Estratégias para regular a hipervigilância mental, desacelerar pensamentos acelerados e resgatar o equilíbrio no dia a dia.
+                                </p>
+                            </div>
+                            <div class="md:w-auto flex items-center gap-2">
+                                <button onclick="toggleHomeSpec('spec-exp-1', this)" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                    Explorar tema
+                                </button>
+                            </div>
+                        </div>
+                        <div id="spec-exp-1" class="hidden mt-5 pt-4 border-t border-espresso/10 text-sm text-espresso/85 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <p class="max-w-2xl leading-relaxed">Trabalhamos a identificação de gatilhos fisiológicos e cognitivos, técnicas de regulação emocional e reorganização de expectativas para reduzir o estado constante de alerta.</p>
+                            <button onclick="openSpecialtyDetail('ansiedade')" class="text-xs font-semibold underline underline-offset-4 shrink-0">Ver abordagem completa →</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="py-6 sm:py-7 px-3 rounded-xl transition-colors hover:bg-sand/50">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="md:w-1/3">
+                                <h3 class="font-serif text-2xl sm:text-3xl text-espresso">Autoestima & Identidade</h3>
+                            </div>
+                            <div class="md:w-5/12">
+                                <p class="text-sm text-espressoLight leading-relaxed">
+                                    Fortalecimento da autoconfiança, acolhimento das vivências raciais e reconstrução de uma relação mais gentil consigo mesma.
+                                </p>
+                            </div>
+                            <div class="md:w-auto flex items-center gap-2">
+                                <button onclick="toggleHomeSpec('spec-exp-2', this)" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                    Explorar tema
+                                </button>
+                            </div>
+                        </div>
+                        <div id="spec-exp-2" class="hidden mt-5 pt-4 border-t border-espresso/10 text-sm text-espresso/85 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <p class="max-w-2xl leading-relaxed">Um espaço racialmente letrado onde suas vivências são compreendidas sem que você precise explicar o óbvio, desconstruindo a autocrítica severa e a síndrome da impostora.</p>
+                            <button onclick="openSpecialtyDetail('autoestima')" class="text-xs font-semibold underline underline-offset-4 shrink-0">Ver abordagem completa →</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="py-6 sm:py-7 px-3 rounded-xl transition-colors hover:bg-sand/50">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="md:w-1/3">
+                                <h3 class="font-serif text-2xl sm:text-3xl text-espresso">Relações & Limites</h3>
+                            </div>
+                            <div class="md:w-5/12">
+                                <p class="text-sm text-espressoLight leading-relaxed">
+                                    Aprenda a comunicar necessidades com clareza, estabelecer limites saudáveis sem culpa e cultivar vínculos afetivos seguros.
+                                </p>
+                            </div>
+                            <div class="md:w-auto flex items-center gap-2">
+                                <button onclick="toggleHomeSpec('spec-exp-3', this)" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                    Explorar tema
+                                </button>
+                            </div>
+                        </div>
+                        <div id="spec-exp-3" class="hidden mt-5 pt-4 border-t border-espresso/10 text-sm text-espresso/85 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <p class="max-w-2xl leading-relaxed">Investigamos padrões afetivos repetitivos, medo de rejeição e dificuldades em dizer "não", fortalecendo a comunicação assertiva e o autorespeito.</p>
+                            <button onclick="openSpecialtyDetail('relacionamentos')" class="text-xs font-semibold underline underline-offset-4 shrink-0">Ver abordagem completa →</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="py-6 sm:py-7 px-3 rounded-xl transition-colors hover:bg-sand/50">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="md:w-1/3">
+                                <h3 class="font-serif text-2xl sm:text-3xl text-espresso">Transições de Carreira & Burnout</h3>
+                            </div>
+                            <div class="md:w-5/12">
+                                <p class="text-sm text-espressoLight leading-relaxed">
+                                    Suporte para atravessar esgotamento profissional, redefinir prioridades e tomar decisões alinhadas aos seus valores.
+                                </p>
+                            </div>
+                            <div class="md:w-auto flex items-center gap-2">
+                                <button onclick="toggleHomeSpec('spec-exp-4', this)" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                    Explorar tema
+                                </button>
+                            </div>
+                        </div>
+                        <div id="spec-exp-4" class="hidden mt-5 pt-4 border-t border-espresso/10 text-sm text-espresso/85 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <p class="max-w-2xl leading-relaxed">Acolhimento para o cansaço extremo causado pela hiperprodutividade e apoio estruturado para momentos de mudança profissional ou reposicionamento de vida.</p>
+                            <button onclick="openSpecialtyDetail('burnout')" class="text-xs font-semibold underline underline-offset-4 shrink-0">Ver abordagem completa →</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-10 text-center">
+                    <button onclick="navigateTo('especialidades')" class="text-sm font-medium text-espresso underline underline-offset-4 hover:text-espressoLight transition-colors">
+                        Ver todas as áreas de atuação →
+                    </button>
+                </div>
+            </section>
+
+            <!-- FAIXA TIPOGRÁFICA CONTÍNUA DECORATIVA (MARQUEE) -->
+            <div class="border-y border-espresso/15 py-5 overflow-hidden bg-sand/50 select-none">
+                <div class="flex whitespace-nowrap animate-marquee">
+                    <span class="font-serif text-3xl sm:text-4xl tracking-wider text-espresso/80 mx-4">
+                        ACOLHIMENTO • CLAREZA • AUTONOMIA • PRESENÇA •
+                    </span>
+                    <span class="font-serif text-3xl sm:text-4xl tracking-wider text-espresso/80 mx-4">
+                        ACOLHIMENTO • CLAREZA • AUTONOMIA • PRESENÇA •
+                    </span>
+                    <span class="font-serif text-3xl sm:text-4xl tracking-wider text-espresso/80 mx-4">
+                        ACOLHIMENTO • CLAREZA • AUTONOMIA • PRESENÇA •
+                    </span>
+                </div>
+            </div>
+
+            <!-- SEÇÃO COMO FUNCIONA EM 3 PASSOS -->
+            <section class="bg-sageLight/60 py-16 md:py-24 border-b border-espresso/10">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-xs uppercase tracking-[0.2em] text-espressoLight font-semibold">Jornada Terapêutica</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-espresso mt-2">
+                            Como funciona o processo
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Passo 1 -->
+                        <div class="bg-cream rounded-3xl p-8 border border-espresso/10 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-full bg-sage text-espresso font-serif text-xl flex items-center justify-center mb-6 font-semibold">
+                                    1
+                                </div>
+                                <h3 class="font-serif text-2xl text-espresso mb-3">Primeiro Contato</h3>
+                                <p class="text-sm text-espressoLight leading-relaxed">
+                                    Você preenche o formulário de agendamento informando sua disponibilidade e preferência entre atendimento online ou presencial em São Paulo.
+                                </p>
+                            </div>
+                            <span class="text-xs text-espresso/60 mt-6 block">Retorno em até 24h úteis</span>
+                        </div>
+
+                        <!-- Passo 2 -->
+                        <div class="bg-cream rounded-3xl p-8 border border-espresso/10 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-full bg-serene text-espresso font-serif text-xl flex items-center justify-center mb-6 font-semibold">
+                                    2
+                                </div>
+                                <h3 class="font-serif text-2xl text-espresso mb-3">Sessão de Acolhimento</h3>
+                                <p class="text-sm text-espressoLight leading-relaxed">
+                                    Nosso primeiro encontro (50 min) é dedicado a ouvir o que trouxe você até aqui, esclarecer dúvidas sobre o método e alinhar expectativas.
+                                </p>
+                            </div>
+                            <span class="text-xs text-espresso/60 mt-6 block">Sigilo absoluto garantido</span>
+                        </div>
+
+                        <!-- Passo 3 -->
+                        <div class="bg-cream rounded-3xl p-8 border border-espresso/10 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-full bg-terracotta/40 text-espresso font-serif text-xl flex items-center justify-center mb-6 font-semibold">
+                                    3
+                                </div>
+                                <h3 class="font-serif text-2xl text-espresso mb-3">Processo Contínuo</h3>
+                                <p class="text-sm text-espressoLight leading-relaxed">
+                                    Com encontros semanais, construímos um espaço contínuo de autoconhecimento, regulação emocional e autonomia para suas escolhas.
+                                </p>
+                            </div>
+                            <span class="text-xs text-espresso/60 mt-6 block">Acompanhamento personalizado</span>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Rápido na Home -->
+                    <div class="mt-16 max-w-3xl mx-auto">
+                        <h3 class="font-serif text-3xl text-center text-espresso mb-8">Dúvidas Frequentes</h3>
+                        <div class="space-y-3" id="home-faq-container"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 2: SOBRE MIM                                       -->
+        <!-- ========================================================= -->
+        <div id="view-sobre" class="page-view hidden animate-fade-in">
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Foto e Credenciais -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="relative rounded-3xl overflow-hidden border border-espresso/10 shadow-md bg-sand aspect-[4/4.5] group">
+                            <img 
+                                id="about-doctor-img"
+                                src="assets/helena.jpg" 
+                                alt="Dra. Helena Martins - Psicóloga Clínica"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85';"
+                                class="w-full h-full object-cover object-top"
+                            />
+                            <!-- Botão discreto para carregar foto local apenas do Sobre Mim -->
+                            <!-- <button type="button" onclick="triggerDoctorPhotoUpload('about')" title="Carregar foto do Sobre Mim" class="absolute top-3.5 right-3.5 bg-cream/90 hover:bg-white text-espresso text-[11px] font-medium px-3 py-1.5 rounded-full border border-espresso/15 shadow-sm backdrop-blur-sm flex items-center gap-1.5 opacity-95 hover:opacity-100 transition-all z-20">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                    <circle cx="12" cy="13" r="3" />
+                                </svg>
+                                <span>Carregar foto do Sobre Mim</span>
+                            </button> -->
+                        </div>
+                        <div class="bg-sand/85 rounded-3xl p-6 border border-espresso/10 space-y-3 text-sm">
+                            <p class="font-serif text-2xl text-espresso">Credenciais & Formação</p>
+                            <ul class="space-y-2 text-espressoLight">
+                                <li>• <strong>CRP 06/148920</strong> — Conselho Regional de Psicologia de SP (Ativo)</li>
+                                <li>• Graduação em Psicologia pela Universidade de São Paulo (USP)</li>
+                                <li>• Especialização em Terapia Cognitivo-Comportamental (TCC)</li>
+                                <li>• Formação em Saúde Mental e Relações Raciais</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- História e Filosofia Clínica -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="text-xs uppercase tracking-[0.2em] text-espressoLight font-semibold">Sobre Mim</span>
+                        <h1 class="font-serif text-4xl sm:text-5xl text-espresso leading-tight">
+                            Olá, eu sou a Helena. Acredito na terapia como um território seguro de reencontro.
+                        </h1>
+                        
+                        <div class="space-y-4 text-espressoLight text-base leading-relaxed font-light">
+                            <p>
+                                Ao longo de mais de 8 anos de prática clínica, tenho acompanhado mulheres, jovens adultos e profissionais que carregam altas demandas emocionais e buscam compreender suas próprias histórias com mais compaixão.
+                            </p>
+                            <p>
+                                Como psicóloga negra, entendo profundamente que o sofrimento psíquico não acontece no vazio — ele atravessa nossas relações, nossa cultura, nossa identidade e os espaços que ocupamos no mundo. Por isso, minha clínica une o rigor técnico da <strong>Terapia Cognitivo-Comportamental</strong> a uma escuta acolhedora, ética e racialmente letrada.
+                            </p>
+                            <p>
+                                No nosso espaço terapêutico, você não precisa performar força o tempo inteiro. Aqui, há permissão para pausar, sentir, questionar padrões antigos e construir novas possibilidades de existência.
+                            </p>
+                        </div>
+
+                        <!-- Pilares de Atendimento -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                            <div class="bg-serene/45 p-5 rounded-2xl border border-espresso/10">
+                                <h3 class="font-serif text-2xl text-espresso mb-1">Escuta Ética e Racially Literate</h3>
+                                <p class="text-xs text-espressoLight leading-relaxed">Acolhimento genuíno pautado no respeito integral à sua singularidade, história e sigilo absoluto.</p>
+                            </div>
+                            <div class="bg-sageLight/70 p-5 rounded-2xl border border-espresso/10">
+                                <h3 class="font-serif text-2xl text-espresso mb-1">Prática Baseada em Evidências</h3>
+                                <p class="text-xs text-espressoLight leading-relaxed">Intervenções estruturadas e colaborativas para promover autonomia emocional duradoura.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button onclick="openBookingModal()" class="bg-serene hover:bg-sereneDark text-espresso font-medium text-sm px-7 py-3.5 rounded-full border border-espresso/20 shadow-sm transition-all">
+                                Agendar uma sessão comigo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 3: ESPECIALIDADES                                  -->
+        <!-- ========================================================= -->
+        <div id="view-especialidades" class="page-view hidden animate-fade-in">
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+                <div class="max-w-3xl mb-14">
+                    <span class="text-xs uppercase tracking-[0.2em] text-espressoLight font-semibold">Áreas de Atuação</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl text-espresso mt-2 leading-tight">
+                        Como posso te acompanhar na sua jornada emocional
+                    </h1>
+                    <p class="text-espressoLight mt-4 text-base leading-relaxed">
+                        Atendimento individual voltado para adultos e jovens adultos, nas modalidades <strong>Online</strong> (via videochamada criptografada) e <strong>Presencial</strong> (consultório nos Jardins, São Paulo).
+                    </p>
+                </div>
+
+                <!-- Grid de Especialidades Detalhadas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <div id="spec-ansiedade" class="bg-white/80 rounded-3xl p-8 border border-espresso/10 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="inline-block px-3 py-1 rounded-full bg-serene/60 text-xs font-medium text-espresso">Demanda Frequente</div>
+                            <h2 class="font-serif text-3xl text-espresso">Ansiedade & Sobrecarga Mental</h2>
+                            <p class="text-sm text-espressoLight leading-relaxed">
+                                Para quem vive em estado constante de alerta, sofre com perfeccionismo, dificuldade para descansar, insônia ou preocupação excessiva com o futuro.
+                            </p>
+                            <ul class="text-xs text-espresso/85 space-y-2 pt-3 border-t border-espresso/10">
+                                <li>✓ Identificação de gatilhos e ciclos de pensamento acelerado</li>
+                                <li>✓ Técnicas práticas de regulação fisiológica e emocional</li>
+                                <li>✓ Construção de uma rotina mais sustentável e presente</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <button onclick="openBookingModal()" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                Agendar primeira conversa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="spec-autoestima" class="bg-white/80 rounded-3xl p-8 border border-espresso/10 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="inline-block px-3 py-1 rounded-full bg-sageLight text-xs font-medium text-espresso">Identidade & Pertencimento</div>
+                            <h2 class="font-serif text-3xl text-espresso">Autoestima, Identidade & Relações Raciais</h2>
+                            <p class="text-sm text-espressoLight leading-relaxed">
+                                Um espaço seguro para elaborar os impactos do racismo estrutural no cotidiano, síndrome da impostora, solidão e fortalecimento da autoimagem.
+                            </p>
+                            <ul class="text-xs text-espresso/85 space-y-2 pt-3 border-t border-espresso/10">
+                                <li>✓ Acolhimento das vivências raciais sem precisar "explicar o óbvio"</li>
+                                <li>✓ Desconstrução da autocrítica severa e da exigência de perfeição</li>
+                                <li>✓ Reconexão com potência, história e valores pessoais</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <button onclick="openBookingModal()" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                Agendar primeira conversa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="spec-relacionamentos" class="bg-white/80 rounded-3xl p-8 border border-espresso/10 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="inline-block px-3 py-1 rounded-full bg-sand text-xs font-medium text-espresso">Vínculos & Afetos</div>
+                            <h2 class="font-serif text-3xl text-espresso">Relações & Limites Saudáveis</h2>
+                            <p class="text-sm text-espressoLight leading-relaxed">
+                                Suporte para lidar com dependência emocional, dificuldades de comunicação, culpa ao dizer "não" e padrões afetivos que geram sofrimento.
+                            </p>
+                            <ul class="text-xs text-espresso/85 space-y-2 pt-3 border-t border-espresso/10">
+                                <li>✓ Desenvolvimento de assertividade e comunicação clara</li>
+                                <li>✓ Compreensão dos estilos de apego e dinâmicas relacionais</li>
+                                <li>✓ Fortalecimento da autonomia emocional nas relações</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <button onclick="openBookingModal()" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                Agendar primeira conversa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="spec-burnout" class="bg-white/80 rounded-3xl p-8 border border-espresso/10 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="inline-block px-3 py-1 rounded-full bg-terracotta/25 text-xs font-medium text-espresso">Carreira & Propósito</div>
+                            <h2 class="font-serif text-3xl text-espresso">Transições de Carreira & Burnout</h2>
+                            <p class="text-sm text-espressoLight leading-relaxed">
+                                Acompanhamento cuidadoso para momentos de esgotamento profissional, perda de sentido no trabalho e decisões importantes de mudança de ciclo.
+                            </p>
+                            <ul class="text-xs text-espresso/85 space-y-2 pt-3 border-t border-espresso/10">
+                                <li>✓ Recuperação da exaustão física e mental ligada ao trabalho</li>
+                                <li>✓ Clareza de valores para tomadas de decisão conscientes</li>
+                                <li>✓ Estabelecimento de fronteiras saudáveis entre vida pessoal e carreira</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <button onclick="openBookingModal()" class="bg-serene/80 hover:bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 transition-all">
+                                Agendar primeira conversa
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Banner Modalidades -->
+                <div class="mt-14 bg-serene rounded-3xl p-8 sm:p-10 border border-espresso/10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-xl">
+                        <h3 class="font-serif text-3xl text-espresso">Atendimento Online ou Presencial</h3>
+                        <p class="text-sm text-espresso/85 leading-relaxed">
+                            As sessões online possuem a mesma eficácia clínica do atendimento presencial, permitindo que você realize sua terapia no conforto e privacidade do seu espaço, onde estiver.
+                        </p>
+                    </div>
+                    <button onclick="openBookingModal()" class="bg-cream hover:bg-white text-espresso font-medium text-sm px-7 py-3.5 rounded-full border border-espresso/20 shrink-0 shadow-sm transition-all">
+                        Agendar primeira conversa
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 4: COMO FUNCIONA & FAQ                             -->
+        <!-- ========================================================= -->
+        <div id="view-como-funciona" class="page-view hidden animate-fade-in">
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs uppercase tracking-[0.2em] text-espressoLight font-semibold">Informações Práticas</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl text-espresso mt-2">
+                        Como funcionam as sessões
+                    </h1>
+                    <p class="text-espressoLight mt-3 text-base">
+                        Transparência e clareza para que você se sinta segura desde o primeiro passo.
+                    </p>
+                </div>
+
+                <!-- Passo a Passo em 3 Etapas -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                    <div class="bg-cream rounded-3xl p-7 border border-espresso/15 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sage text-espresso font-serif font-semibold text-lg mb-4">1</span>
+                        <h3 class="font-serif text-2xl text-espresso mb-2">Primeiro Contato</h3>
+                        <p class="text-sm text-espressoLight leading-relaxed">Envie sua solicitação pelo formulário informando preferência de horário e modalidade (Online ou Presencial em SP).</p>
+                    </div>
+                    <div class="bg-cream rounded-3xl p-7 border border-espresso/15 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-serene text-espresso font-serif font-semibold text-lg mb-4">2</span>
+                        <h3 class="font-serif text-2xl text-espresso mb-2">Sessão de Acolhimento</h3>
+                        <p class="text-sm text-espressoLight leading-relaxed">Um encontro inicial de 50 minutos para compreendermos seu momento atual, tirar dúvidas e alinhar o plano terapêutico.</p>
+                    </div>
+                    <div class="bg-cream rounded-3xl p-7 border border-espresso/15 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-terracotta/40 text-espresso font-serif font-semibold text-lg mb-4">3</span>
+                        <h3 class="font-serif text-2xl text-espresso mb-2">Processo Contínuo</h3>
+                        <p class="text-sm text-espressoLight leading-relaxed">Sessões semanais em dia e horário fixos, criando um espaço consistente de cuidado, reflexão e autonomia emocional.</p>
+                    </div>
+                </div>
+
+                <!-- Cards de Estrutura -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+                    <div class="bg-white/80 p-6 rounded-3xl border border-espresso/10">
+                        <span class="text-xs uppercase tracking-wider text-espressoLight">Duração</span>
+                        <p class="font-serif text-3xl text-espresso mt-1">50 minutos</p>
+                        <p class="text-xs text-espressoLight mt-2">Tempo reservado exclusivamente para você, com pontualidade e cuidado.</p>
+                    </div>
+                    <div class="bg-white/80 p-6 rounded-3xl border border-espresso/10">
+                        <span class="text-xs uppercase tracking-wider text-espressoLight">Frequência</span>
+                        <p class="font-serif text-3xl text-espresso mt-1">Semanal</p>
+                        <p class="text-xs text-espressoLight mt-2">Encontros semanais garantem continuidade e profundidade no processo.</p>
+                    </div>
+                    <div class="bg-white/80 p-6 rounded-3xl border border-espresso/10">
+                        <span class="text-xs uppercase tracking-wider text-espressoLight">Sigilo</span>
+                        <p class="font-serif text-3xl text-espresso mt-1">100% Ético</p>
+                        <p class="text-xs text-espressoLight mt-2">Protegido pelo Código de Ética Profissional do Psicólogo (CFP).</p>
+                    </div>
+                    <div class="bg-white/80 p-6 rounded-3xl border border-espresso/10">
+                        <span class="text-xs uppercase tracking-wider text-espressoLight">Reembolso</span>
+                        <p class="font-serif text-3xl text-espresso mt-1">Nota Fiscal</p>
+                        <p class="text-xs text-espressoLight mt-2">Emissão de recibo/NF para solicitação de reembolso junto ao seu convênio.</p>
+                    </div>
+                </div>
+
+                <!-- Acordeão Completo de Perguntas Frequentes -->
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-serif text-3xl text-espresso mb-6 text-center">Perguntas Frequentes</h2>
+                    <div id="full-faq-container" class="space-y-3"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 5: BLOG / REFLEXÕES                                -->
+        <!-- ========================================================= -->
+        <div id="view-blog" class="page-view hidden animate-fade-in">
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs uppercase tracking-[0.2em] text-espressoLight font-semibold">Escritos & Reflexões</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl text-espresso mt-2">
+                        Pausas para ler e respirar
+                    </h1>
+                    <p class="text-espressoLight mt-3 text-base">
+                        Textos sobre saúde mental, limites emocionais e autocuidado escritos para acompanhar seu cotidiano.
+                    </p>
+                </div>
+
+                <!-- Grade Editorial com Artigos -->
+                <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER EDITORIAL ACOLHEDOR                                -->
+    <!-- ========================================================= -->
+    <footer class="bg-sand border-t border-espresso/15 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-espresso/10">
+                <div class="md:col-span-5 space-y-4">
+                    <p class="font-serif text-3xl text-espresso">Dra. Helena Martins</p>
+                    <p class="text-sm text-espressoLight leading-relaxed max-w-sm">
+                        Psicologia Clínica baseada em evidências com escuta humanizada, ética e acolhedora. Atendimento online para todo o Brasil e presencial em São Paulo.
+                    </p>
+                    <p class="text-xs font-medium text-espresso">CRP 06/148920 • Jardins, São Paulo - SP</p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5 text-sm">
+                    <p class="font-semibold text-espresso text-xs uppercase tracking-wider mb-3">Navegação</p>
+                    <button onclick="navigateTo('home')" class="block text-espressoLight hover:text-espresso">Início</button>
+                    <button onclick="navigateTo('sobre')" class="block text-espressoLight hover:text-espresso">Sobre Mim</button>
+                    <button onclick="navigateTo('especialidades')" class="block text-espressoLight hover:text-espresso">Especialidades</button>
+                    <button onclick="navigateTo('como-funciona')" class="block text-espressoLight hover:text-espresso">Como Funciona</button>
+                    <button onclick="navigateTo('blog')" class="block text-espressoLight hover:text-espresso">Blog & Reflexões</button>
+                </div>
+
+                <div class="md:col-span-4 space-y-4">
+                    <p class="font-semibold text-espresso text-xs uppercase tracking-wider">Pronta para dar o primeiro passo?</p>
+                    <p class="text-sm text-espressoLight">Agende uma sessão inicial ou tire suas dúvidas diretamente comigo.</p>
+                    <button onclick="openBookingModal()" class="bg-serene hover:bg-sereneDark text-espresso font-medium text-xs sm:text-sm px-6 py-3 rounded-full border border-espresso/20 transition-all">
+                        Solicitar Agendamento
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espressoLight">
+                <div class="text-center sm:text-left space-y-1">
+                    <p>© 2026 Dra. Helena Martins · Marca conceitual</p>
+                    <p>Layout demonstrativo · Imagens e agenda ilustrativos</p>
+                    <p>Site desenvolvido por Duanny Santos</p>
+                </div>
+                <p class="text-center sm:text-right">
+                    Em caso de crise aguda ou emergência emocional, ligue <strong>188 (CVV)</strong> ou procure o serviço de saúde mais próximo.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL DE AGENDAMENTO INTERATIVO                           -->
+    <!-- ========================================================= -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm animate-fade-in">
+        <div class="bg-cream w-full max-w-lg rounded-3xl border border-espresso/15 shadow-2xl overflow-hidden relative">
+            <!-- Cabeçalho Modal -->
+            <div class="bg-serene/60 px-6 py-5 border-b border-espresso/10 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-3xl text-espresso">Agendar Primeira Sessão</h3>
+                    <p class="text-xs text-espresso/80">Preencha seus dados e retornarei em breve.</p>
+                </div>
+                <button onclick="closeBookingModal()" aria-label="Fechar modal" class="w-9 h-9 rounded-full bg-cream/80 hover:bg-white flex items-center justify-center text-espresso border border-espresso/15">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Formulário -->
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 sm:p-8 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-espresso mb-1.5">Seu Nome Completo *</label>
+                    <input type="text" name="nome" required placeholder="Como gostaria de ser chamada?" class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/20 text-sm focus:outline-none focus:border-espresso">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-espresso mb-1.5">WhatsApp / Telefone *</label>
+                        <input type="tel" name="telefone" required placeholder="(11) 99999-9999" class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/20 text-sm focus:outline-none focus:border-espresso">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-espresso mb-1.5">Modalidade Preferida *</label>
+                        <select name="modalidade" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/20 text-sm focus:outline-none focus:border-espresso">
+                            <option value="online">Online (Videochamada)</option>
+                            <option value="presencial">Presencial (São Paulo - SP)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-espresso mb-1.5">Dia da Semana Preferido</label>
+                    <select name="dia" class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/20 text-sm focus:outline-none focus:border-espresso">
+                        <option value="flexivel">Tenho flexibilidade de dias</option>
+                        <option value="seg-qua">Segunda ou Quarta-feira</option>
+                        <option value="ter-qui">Terça ou Quinta-feira</option>
+                        <option value="sexta">Sexta-feira</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-espresso mb-1.5">Turno de Preferência</label>
+                    <div class="grid grid-cols-3 gap-2 text-xs">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="periodo" value="manha" class="peer sr-only" checked>
+                            <div class="text-center py-2 px-3 rounded-xl border border-espresso/20 bg-white peer-checked:bg-serene peer-checked:font-semibold transition-all">Manhã</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="periodo" value="tarde" class="peer sr-only">
+                            <div class="text-center py-2 px-3 rounded-xl border border-espresso/20 bg-white peer-checked:bg-serene peer-checked:font-semibold transition-all">Tarde</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="periodo" value="noite" class="peer sr-only">
+                            <div class="text-center py-2 px-3 rounded-xl border border-espresso/20 bg-white peer-checked:bg-serene peer-checked:font-semibold transition-all">Noite</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-espresso mb-1.5">Mensagem ou motivo da busca (opcional)</label>
+                    <textarea name="mensagem" rows="2" placeholder="Se desejar, compartilhe brevemente o que motivou sua busca..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/20 text-sm focus:outline-none focus:border-espresso"></textarea>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-espresso hover:bg-espressoLight text-cream font-medium text-sm py-3.5 rounded-full transition-colors shadow-sm">
+                        Continuar no WhatsApp
+                    </button>
+                </div>
+            </form>
+
+            <!-- Estado de Confirmação Visual Imediata -->
+            <div id="booking-success" class="hidden p-8 text-center space-y-4">
+                <div class="w-14 h-14 rounded-full bg-sage text-espresso mx-auto flex items-center justify-center text-2xl">
+                    ✓
+                </div>
+                <h4 class="font-serif text-3xl text-espresso">Falta só enviar!</h4>
+                <p class="text-sm text-espressoLight leading-relaxed">
+                    Abrimos o WhatsApp com sua mensagem pronta. Toque em enviar para concluir o pedido.
+                </p>
+                <p class="text-sm">
+                    <a id="whatsapp-link" href="#" target="_blank" rel="noopener" class="underline underline-offset-4 font-medium text-espresso">O WhatsApp não abriu? Clique aqui</a>
+                </p>
+                <div class="pt-3">
+                    <button onclick="closeBookingModal()" class="bg-serene text-espresso font-medium text-xs px-6 py-2.5 rounded-full border border-espresso/20">
+                        Voltar ao site
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL DE LEITURA DE ARTIGO (BLOG)                         -->
+    <!-- ========================================================= -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm animate-fade-in">
+        <div class="bg-cream w-full max-w-2xl max-h-[88vh] rounded-3xl border border-espresso/15 shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-6 py-4 bg-sand/70 border-b border-espresso/10 flex items-center justify-between">
+                <span id="modal-article-category" class="text-xs uppercase tracking-widest font-semibold text-espressoLight">Reflexão</span>
+                <button onclick="closeArticleModal()" aria-label="Fechar artigo" class="w-9 h-9 rounded-full bg-cream hover:bg-white flex items-center justify-center text-espresso border border-espresso/15">
+                    ✕
+                </button>
+            </div>
+            <div class="p-6 sm:p-10 overflow-y-auto space-y-5">
+                <h2 id="modal-article-title" class="font-serif text-3xl sm:text-4xl text-espresso leading-tight"></h2>
+                <p id="modal-article-meta" class="text-xs text-espressoLight"></p>
+                <div id="modal-article-body" class="space-y-4 text-sm sm:text-base text-espresso/90 leading-relaxed font-light pt-2 border-t border-espresso/10"></div>
+                <div class="pt-6 border-t border-espresso/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-espressoLight">Este texto ressoou com você? Podemos conversar sobre isso em sessão.</p>
+                    <button onclick="closeArticleModal(); openBookingModal()" class="bg-serene text-espresso text-xs font-medium px-5 py-2.5 rounded-full border border-espresso/20 shrink-0">
+                        Agendar Sessão
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inputs ocultos independentes para carregar foto local da Home ou do Sobre Mim via FileReader -->
+    <input type="file" id="hero-photo-input" accept="image/*" class="hidden" onchange="handleDoctorPhotoChange(event, 'hero')">
+    <input type="file" id="about-photo-input" accept="image/*" class="hidden" onchange="handleDoctorPhotoChange(event, 'about')">
+
+    <!-- SCRIPTS DE INTERATIVIDADE & DADOS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
